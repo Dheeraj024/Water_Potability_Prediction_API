@@ -9,7 +9,7 @@ app = FastAPI(
     version = '1.0.0'
 )
 
-with open(r'D:\DK\Work_Life\Technical_Skills\Projects\Project_1\random_forest_model.pkl', 'rb') as f:
+with open('random_forest_model.pkl', 'rb') as f:
     model = pickle.load(f)
 
 @app.get("/")
@@ -35,4 +35,5 @@ def model_predict(water: Water):
         return "Water is Consumable"
     else:
         return "Water is Not Consumable"
+
 
